@@ -553,6 +553,12 @@
   const OWNER_NAME = "Anne Caroline Moura Ribeiro";
   const OWNER_CALL = "Anne";
 
+  // Só para a voz: o sintetizador lê "Anne" como "eni"; "Âne" sai com a pronúncia certa.
+  // O texto mostrado na tela continua "Anne".
+  function speechText(text){
+    return String(text).replace(/\bAnne\b/gi, 'Âne');
+  }
+
   /* ============== SETUP FLOW ============== */
   const setupScreen = document.getElementById('setup-screen');
   const bootScreen = document.getElementById('boot-screen');
@@ -628,7 +634,7 @@
     const chosen = voices.find(v => v.name === sel.value);
     if(!chosen){ return; }
     speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance('Olá, esta é a voz do VECNA. Se estiver do jeito que você quer, salve a configuração.');
+    const u = new SpeechSynthesisUtterance(speechText('Olá, Anne. Esta é a voz do VECNA. Se estiver do jeito que você quer, salve a configuração.'));
     u.voice = chosen;
     u.lang = chosen.lang;
     u.pitch = parseFloat(document.getElementById('in-pitch').value);
@@ -1015,7 +1021,7 @@
     const voice = opts.voice || get(LS.elevenVoice) || ELEVEN_DEFAULT_VOICE;
     const my = ++ttsToken;
     ttsAudio.pause();
-    const blob = await elevenAudioBlob(text, key, voice, opts.cache !== false);
+    const blob = await elevenAudioBlob(speechText(text), key, voice, opts.cache !== false);
     if(my !== ttsToken) return; // outra fala começou enquanto o áudio era gerado
     const url = URL.createObjectURL(blob);
     ttsAudio.src = url;
@@ -1043,7 +1049,7 @@
       return;
     }
     speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
+    const u = new SpeechSynthesisUtterance(speechText(text));
     u.lang = 'pt-BR';
     if(ptVoice) u.voice = ptVoice;
     u.pitch = parseFloat(get(LS.pitch)) || 0.75;
