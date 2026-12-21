@@ -1,7 +1,7 @@
 {
-  "name": "ARNOLD",
-  "short_name": "ARNOLD",
-  "description": "Assistente pessoal ARNOLD — segurança e automação residencial",
+  "name": "VECNA",
+  "short_name": "VECNA",
+  "description": "Assistente pessoal VECNA — segurança e automação residencial",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
