@@ -1,4 +1,4 @@
-const CACHE_NAME = 'arnold-cache-v15';
+const CACHE_NAME = 'vecna-cache-v16';
 const ASSETS = [
   './index.html',
   './manifest.json',
@@ -24,7 +24,7 @@ self.addEventListener('activate', (event) => {
 });
 
 // Rede primeiro para o próprio site (evita servir versão velha); cache só como reserva offline.
-// Nunca intercepta chamadas a Anthropic / Supabase / Home Assistant / servidor ARNOLD.
+// Nunca intercepta chamadas a Anthropic / Supabase / Home Assistant / servidor VECNA.
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (event.request.method !== 'GET' || url.origin !== self.location.origin) {
